@@ -1,13 +1,76 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import javax.swing.*;
+import java.awt.*;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Line2D;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+
+class RamkaRysunku extends JFrame
+{
+    public static final int SZEROKOSC = 600;
+    public static final int WYSOKOSC = 600;
+
+    public RamkaRysunku()
+    {
+        setTitle("ProjektKoło");
+        setSize(SZEROKOSC,WYSOKOSC);
+
+        setResizable(false);
+
+        PanelRysunku panel = new PanelRysunku();
+        Container powZawartosci = getContentPane();
+        powZawartosci.add(panel);
+        panel.setBackground(Color.WHITE);
+
+    }
+
+}
+
+class PanelRysunku extends JPanel
+{
+        @Override
+        public void paintComponent(Graphics g)
+{
+        super.paintComponent(g);
+        Graphics2D g2 = (Graphics2D) g;
+
+        double lewyX=100;
+        double gornyY=100;
+        double szerokosc = 400;
+        double wysokosc = 400;
+
+    Ellipse2D kolo = new Ellipse2D.Double(lewyX, gornyY,szerokosc,wysokosc);
+    g2.setColor(Color.CYAN);
+    g2.fill(kolo);
+
+    g2.setColor(Color.BLACK);
+    g2.draw(kolo);
+
+    Line2D osX = new Line2D.Double(50,300,550,300);
+    Line2D osY = new Line2D.Double(300,50,300,550);
+
+    g2.setColor(Color.BLACK);
+    g2.draw(osX);
+    g2.draw(osY);
+
+}
+
+
+
+
+}
+
+
+
+
+
+public class Main
+{
+    public static void main(String[] args)
+    {
+        RamkaRysunku ramka = new RamkaRysunku();
+        ramka.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        ramka.setVisible(true);
+    }
+
+
 }
